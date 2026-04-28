@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aqua Aerobic – Odysseas</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ocean: #0077B6;
+    --ocean-deep: #023E8A;
+    --ocean-light: #90E0EF;
+    --foam: #CAF0F8;
+    --sand: #F8F5EF;
+    --coral: #F77F5A;
+    --text: #1a2a3a;
+    --muted: #5a7a8a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--sand);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #023E8A 0%, #0077B6 40%, #00B4D8 75%, #90E0EF 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 60px 24px;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23ffffff10' d='M0,160L48,149.3C96,139,192,117,288,128C384,139,480,181,576,181.3C672,181,768,139,864,122.7C960,107,1056,117,1152,138.7C1248,160,1344,192,1392,208L1440,224L1440,320L0,320Z'/%3E%3C/svg%3E") bottom/cover no-repeat;
+  }
+
+  /* Animated bubbles */
+  .bubbles { position: absolute; inset: 0; pointer-events: none; }
+  .bubble {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    animation: rise linear infinite;
+  }
+  .bubble:nth-child(1)  { width:18px; height:18px; left:10%; animation-duration:8s; animation-delay:0s; }
+  .bubble:nth-child(2)  { width:10px; height:10px; left:22%; animation-duration:6s; animation-delay:2s; }
+  .bubble:nth-child(3)  { width:24px; height:24px; left:35%; animation-duration:10s; animation-delay:1s; }
+  .bubble:nth-child(4)  { width:8px;  height:8px;  left:50%; animation-duration:7s; animation-delay:3s; }
+  .bubble:nth-child(5)  { width:14px; height:14px; left:65%; animation-duration:9s; animation-delay:0.5s; }
+  .bubble:nth-child(6)  { width:20px; height:20px; left:78%; animation-duration:11s; animation-delay:2.5s; }
+  .bubble:nth-child(7)  { width:6px;  height:6px;  left:88%; animation-duration:6s; animation-delay:1.5s; }
+
+  @keyframes rise {
+    0%   { transform: translateY(110vh) scale(1); opacity:0; }
+    10%  { opacity:1; }
+    90%  { opacity:0.6; }
+    100% { transform: translateY(-10vh) scale(1.1); opacity:0; }
+  }
+
+  .hero-badge {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+    backdrop-filter: blur(8px);
+    animation: fadeDown 0.8s ease forwards;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    color: #fff;
+    text-align: center;
+    line-height: 1.1;
+    animation: fadeDown 0.9s ease forwards;
+    animation-delay: 0.1s;
+    opacity: 0;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--ocean-light);
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: rgba(255,255,255,0.85);
+    text-align: center;
+    max-width: 520px;
+    margin-top: 20px;
+    line-height: 1.7;
+    font-weight: 300;
+    animation: fadeDown 1s ease forwards;
+    animation-delay: 0.2s;
+    opacity: 0;
+  }
+
+  .hero-wave {
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+  }
+
+  @keyframes fadeDown {
+    from { opacity:0; transform: translateY(-20px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  /* WHAT IS */
+  .section {
+    padding: 90px 24px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--ocean);
+    margin-bottom: 12px;
+  }
+
+  .section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 28px;
+  }
+
+  .section p {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    color: #3a5060;
+    margin-bottom: 18px;
+  }
+
+  .highlight-box {
+    background: linear-gradient(135deg, #E0F7FF, #CAF0F8);
+    border-left: 4px solid var(--ocean);
+    border-radius: 0 16px 16px 0;
+    padding: 24px 28px;
+    margin: 32px 0;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--ocean-deep);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+  }
+
+  /* BENEFITS */
+  .benefits-section {
+    background: linear-gradient(170deg, var(--ocean-deep) 0%, var(--ocean) 100%);
+    padding: 90px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .benefits-section::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+
+  .benefits-section::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+
+  .benefits-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .benefits-inner .section-tag { color: var(--ocean-light); }
+  .benefits-inner h2 { color: #fff; margin-bottom: 48px; }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+  }
+
+  .benefit-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 28px 24px;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease, background 0.3s ease;
+  }
+
+  .benefit-card:hover {
+    transform: translateY(-6px);
+    background: rgba(255,255,255,0.14);
+  }
+
+  .benefit-icon {
+    font-size: 2rem;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .benefit-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--ocean-light);
+    margin-bottom: 10px;
+  }
+
+  .benefit-card p {
+    font-size: 0.92rem;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.7;
+  }
+
+  /* FOR WHOM */
+  .for-whom {
+    padding: 90px 24px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .pills-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .pill {
+    background: #fff;
+    border: 2px solid var(--ocean-light);
+    border-radius: 100px;
+    padding: 10px 22px;
+    font-size: 0.95rem;
+    color: var(--ocean-deep);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 2px 12px rgba(0,119,182,0.1);
+    transition: all 0.25s ease;
+  }
+
+  .pill:hover {
+    background: var(--ocean);
+    border-color: var(--ocean);
+    color: #fff;
+    transform: scale(1.04);
+  }
+
+  /* CTA */
+  .cta-section {
+    background: var(--sand);
+    padding: 80px 24px 100px;
+    text-align: center;
+    position: relative;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, transparent, var(--ocean-light));
+  }
+
+  .cta-section .section-tag { text-align: center; }
+
+  .cta-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+
+  .cta-reasons {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 560px;
+    margin: 40px auto;
+    text-align: left;
+  }
+
+  .cta-reason {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    background: #fff;
+    border-radius: 16px;
+    padding: 18px 22px;
+    box-shadow: 0 2px 16px rgba(0,119,182,0.08);
+    border: 1px solid #e8f4fb;
+    transition: transform 0.2s ease;
+  }
+
+  .cta-reason:hover { transform: translateX(6px); }
+
+  .cta-reason-num {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--ocean), var(--ocean-deep));
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.9rem;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .cta-reason-text strong {
+    display: block;
+    font-size: 1rem;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+
+  .cta-reason-text span {
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  .cta-button {
+    display: inline-block;
+    margin-top: 20px;
+    background: linear-gradient(135deg, var(--ocean), var(--ocean-deep));
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 18px 48px;
+    border-radius: 100px;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    box-shadow: 0 8px 32px rgba(0,119,182,0.35);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 40px rgba(0,119,182,0.45);
+  }
+
+  .cta-note {
+    margin-top: 16px;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  /* Footer */
+  footer {
+    background: var(--ocean-deep);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 28px 24px;
+    font-size: 0.85rem;
+  }
+
+  footer strong { color: #fff; }
+
+  /* Divider wave */
+  .wave-divider svg { display: block; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="bubbles">
+    <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+    <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+    <div class="bubble"></div>
+  </div>
+  <div class="hero-badge">Αθλητικός Σύλλογος Odysseas · Θεσσαλονίκη</div>
+  <h1>Aqua<br><em>Aerobic</em></h1>
+  <p class="hero-sub">Η γυμναστική που νιώθεις όλα τα οφέλη — χωρίς να νιώθεις ότι γυμνάζεσαι.</p>
+  <svg class="hero-wave" viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#F8F5EF"/>
+  </svg>
+</section>
+
+<!-- WHAT IS -->
+<section class="section">
+  <p class="section-tag">Τι είναι</p>
+  <h2>Γυμναστική μέσα<br>στο νερό</h2>
+  <p>
+    Το Aqua Aerobic είναι ένα πρόγραμμα αερόβιας γυμναστικής που εκτελείται μέσα στην πισίνα, συνήθως σε ρηχά νερά ώστε τα πόδια να αγγίζουν τον πυθμένα. Συνδυάζει στοιχεία χορού, ρυθμικής γυμναστικής και ασκήσεων δύναμης — όλα αυτά με τη μαγεία του νερού να αλλάζει τελείως την αίσθηση της προσπάθειας.
+  </p>
+  <p>
+    Η αντίσταση του νερού είναι 12 φορές μεγαλύτερη από αυτή του αέρα, κάτι που σημαίνει ότι κάθε κίνηση δουλεύει περισσότερους μύες — χωρίς να το καταλαβαίνεις. Ταυτόχρονα, η άνωση ανακουφίζει τις αρθρώσεις, κάνοντας την άσκηση ιδανική ακόμα και για όσους δεν έχουν γυμναστεί ποτέ ή έχουν ευαίσθητο σώμα.
+  </p>
+  <div class="highlight-box">
+    «Βγαίνεις από την πισίνα γεμάτος ενέργεια — όχι εξαντλημένος. Αυτό είναι το μυστικό του Aqua Aerobic.»
+  </div>
+  <p>
+    Τα μαθήματα διαρκούν συνήθως 45–60 λεπτά και συνοδεύονται από μουσική που δίνει ρυθμό και κέφι. Δεν χρειάζεται να ξέρεις κολύμπι — αρκεί να μπαίνεις στο νερό!
+  </p>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits-section">
+  <div class="benefits-inner">
+    <p class="section-tag">Τα οφέλη</p>
+    <h2>Γιατί το σώμα σου<br>θα σε ευχαριστήσει</h2>
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <span class="benefit-icon">❤️</span>
+        <h3>Καρδιαγγειακή Υγεία</h3>
+        <p>Βελτιώνει τη λειτουργία της καρδιάς και της κυκλοφορίας του αίματος, μειώνοντας τον κίνδυνο καρδιαγγειακών νοσημάτων.</p>
+      </div>
+      <div class="benefit-card">
+        <span class="benefit-icon">🦴</span>
+        <h3>Προστασία Αρθρώσεων</h3>
+        <p>Το νερό αναλαμβάνει μεγάλο μέρος του βάρους του σώματος. Ιδανικό για αρθρίτιδα, οστεοπόρωση και ευαίσθητα γόνατα.</p>
+      </div>
+      <div class="benefit-card">
+        <span class="benefit-icon">💪</span>
+        <h3>Μυϊκή Ενδυνάμωση</h3>
+        <p>Η αντίσταση του νερού γυμνάζει ταυτόχρονα όλες τις μυϊκές ομάδες — χέρια, πόδια, κορμό — με φυσικό τρόπο.</p>
+      </div>
+      <div class="benefit-card">
+        <span class="benefit-icon">⚖️</span>
+        <h3>Διαχείριση Βάρους</h3>
+        <p>Καίει έως 500 θερμίδες ανά μάθημα. Αποτελεσματική λύση για απώλεια βάρους χωρίς υπερβολική καταπόνηση.</p>
+      </div>
+      <div class="benefit-card">
+        <span class="benefit-icon">🧘</span>
+        <h3>Χαλάρωση & Ψυχική Υγεία</h3>
+        <p>Το νερό έχει φυσική αντίδραση χαλάρωσης. Μειώνει το άγχος, βελτιώνει τον ύπνο και ανεβάζει τη διάθεση.</p>
+      </div>
+      <div class="benefit-card">
+        <span class="benefit-icon">🔄</span>
+        <h3>Ευλυγισία & Ισορροπία</h3>
+        <p>Βελτιώνει το εύρος κίνησης των αρθρώσεων και την ισορροπία — ιδιαίτερα σημαντικό καθώς μεγαλώνουμε.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR WHOM -->
+<section class="for-whom">
+  <p class="section-tag">Για ποιον είναι</p>
+  <h2>Για <em style="font-family:'Playfair Display',serif; font-style:italic;">όλους</em> — κυριολεκτικά</h2>
+  <p>
+    Ένα από τα μεγαλύτερα πλεονεκτήματα του Aqua Aerobic είναι ότι απευθύνεται σε απολύτως όλους, ανεξαρτήτως ηλικίας, φυσικής κατάστασης ή εμπειρίας. Το επίπεδο δυσκολίας προσαρμόζεται εύκολα για τον καθένα.
+  </p>
+  <div class="pills-row">
+    <span class="pill">🔰 Αρχάριοι</span>
+    <span class="pill">👴 Ηλικιωμένοι</span>
+    <span class="pill">🤰 Έγκυες</span>
+    <span class="pill">🏃 Αθλητές σε αποκατάσταση</span>
+    <span class="pill">⚕️ Χρόνια νοσήματα</span>
+    <span class="pill">🎯 Όσοι θέλουν να αδυνατίσουν</span>
+    <span class="pill">😌 Όσοι ψάχνουν χαλάρωση</span>
+    <span class="pill">💃 Όσοι αγαπούν τη μουσική</span>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <p class="section-tag">Ξεκίνα σήμερα</p>
+  <h2>5 λόγοι να κάνεις<br>το πρώτο βήμα</h2>
+
+  <div class="cta-reasons">
+    <div class="cta-reason">
+      <div class="cta-reason-num">1</div>
+      <div class="cta-reason-text">
+        <strong>Δεν χρειάζεσαι προηγούμενη εμπειρία</strong>
+        <span>Ξεκινάς από το μηδέν και το πρώτο μάθημα ήδη μετράει.</span>
+      </div>
+    </div>
+    <div class="cta-reason">
+      <div class="cta-reason-num">2</div>
+      <div class="cta-reason-text">
+        <strong>Γυμνάζεσαι χωρίς να πονάς</strong>
+        <span>Χωρίς πόνους στα γόνατα, στη μέση ή στους μύες την επόμενη μέρα.</span>
+      </div>
+    </div>
+    <div class="cta-reason">
+      <div class="cta-reason-num">3</div>
+      <div class="cta-reason-text">
+        <strong>Αποτελέσματα από τις πρώτες εβδομάδες</strong>
+        <span>Καλύτερη διάθεση, περισσότερη ενέργεια και ορατή διαφορά στο σώμα.</span>
+      </div>
+    </div>
+    <div class="cta-reason">
+      <div class="cta-reason-num">4</div>
+      <div class="cta-reason-text">
+        <strong>Παρέα και διασκέδαση</strong>
+        <span>Κάθε μάθημα είναι μια ευχάριστη κοινωνική εμπειρία με μουσική και κέφι.</span>
+      </div>
+    </div>
+    <div class="cta-reason">
+      <div class="cta-reason-num">5</div>
+      <div class="cta-reason-text">
+        <strong>Καθοδήγηση από ειδικό</strong>
+        <span>Η Bianca Νερατζή σε καθοδηγεί με εμπειρία, φροντίδα και ζεστασιά σε κάθε βήμα.</span>
+      </div>
+    </div>
+  </div>
+
+  <a class="cta-button" href="tel:">📞 Επικοινωνήστε μαζί μας</a>
+  <p class="cta-note">Το πρώτο δοκιμαστικό μάθημα σας περιμένει — ελάτε να το ζήσετε!</p>
+</section>
+
+<footer>
+  <strong>Αθλητικός Σύλλογος Odysseas</strong> · Aqua Aerobic · Θεσσαλονίκη<br>
+  <span style="margin-top:6px; display:inline-block;">Υπεύθυνη τμήματος: Bianca Νερατζή</span>
+</footer>
+
+</body>
+</html>
